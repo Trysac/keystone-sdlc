@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/dist/**)",
+      "Read(**/exports/**)",
+      "Read(**/*.blend)",
+      "Read(**/*.glb)",
+      "Read(**/*.fbx)",
+      "Read(**/*.png)",
+      "Read(**/*.exr)",
+      "Read(**/node_modules/**)"
+    ]
+  }
+}

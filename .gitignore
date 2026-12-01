@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.claude/tmp/
+.claude/worktrees/
+.claude/settings.local.json
+/HANDOFF.md
+CLAUDE.local.md
+telemetry-stack/.env
+*.bak.*
+batch_results.jsonl
+.atl/

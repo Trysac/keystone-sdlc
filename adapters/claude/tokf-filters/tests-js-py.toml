@@ -1,0 +1,19 @@
+# tokf filter: pytest / vitest / jest. Install: copy to .tokf/filters/tests/ (project)
+# or ~/.config/tokf/filters/tests/ (user). A/B first: AB-TEST-RUNBOOK.md.
+# Schema: tokf README (mpecan/tokf, main). Verify locally with `tokf verify` before use.
+description = "tests: summary on pass, failures + tail on fail"
+command = ["pytest *", "python -m pytest *", "npx vitest *", "vitest *", "npx jest *", "jest *", "npm test *", "pnpm test *"]
+strip_ansi = true
+trim_lines = true
+collapse_empty_lines = true
+skip = [
+  '^\s*(✓|√|PASS)\s',
+  '^tests?/\S+::\S+ PASSED',
+  '^\S+\.py \.+\s*\[\s*\d+%\]$',
+]
+
+[on_success]
+tail = 4
+
+[on_failure]
+tail = 80

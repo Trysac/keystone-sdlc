@@ -1,0 +1,11 @@
+{
+  "name": "core-guardrails",
+  "version": "1.0.0",
+  "description": "Token-cost and security guardrails: 10 stdlib-Python hooks and 5 lean subagents.",
+  "engines": {
+    "claude-code": ">=2.1.323"
+  },
+  "author": {
+    "name": "keystone-sdlc"
+  }
+}

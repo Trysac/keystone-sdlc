@@ -1,0 +1,26 @@
+{
+  "name": "backend-enterprise",
+  "variant": "B",
+  "lsp_plugins": [
+    "jdtls",
+    "csharp",
+    "gopls",
+    "pyright"
+  ],
+  "cli": [
+    "rg",
+    "fd",
+    "jq",
+    "gh",
+    "docker",
+    "psql"
+  ],
+  "test_cmd": "python scripts/test-compact.py",
+  "typecheck_cmd": "just typecheck",
+  "format_cmds": {
+    ".py": "ruff format",
+    ".go": "gofmt -w",
+    ".java": "google-java-format -i",
+    ".cs": "dotnet format --include"
+  }
+}

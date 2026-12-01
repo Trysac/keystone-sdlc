@@ -1,0 +1,23 @@
+{
+  "name": "frontend-ui",
+  "variant": "A",
+  "lsp_plugins": [
+    "typescript"
+  ],
+  "cli": [
+    "rg",
+    "fd",
+    "jq",
+    "gh",
+    "playwright-cli",
+    "pnpm"
+  ],
+  "test_cmd": "python scripts/test-compact.py --fast",
+  "typecheck_cmd": "pnpm exec tsc --noEmit",
+  "format_cmds": {
+    ".ts": "biome check --write",
+    ".tsx": "biome check --write",
+    ".css": "biome check --write",
+    ".json": "biome check --write"
+  }
+}

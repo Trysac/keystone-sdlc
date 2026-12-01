@@ -1,0 +1,18 @@
+{
+  "name": "docs-content",
+  "variant": "A",
+  "lsp_plugins": [
+    "typescript"
+  ],
+  "cli": [
+    "rg",
+    "fd",
+    "jq",
+    "gh"
+  ],
+  "test_cmd": "python scripts/test-compact.py --fast",
+  "typecheck_cmd": "just check",
+  "format_cmds": {
+    ".json": "biome check --write"
+  }
+}

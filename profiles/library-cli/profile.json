@@ -1,0 +1,24 @@
+{
+  "name": "library-cli",
+  "variant": "B",
+  "lsp_plugins": [
+    "rust-analyzer",
+    "pyright",
+    "typescript",
+    "gopls"
+  ],
+  "cli": [
+    "rg",
+    "fd",
+    "jq",
+    "gh"
+  ],
+  "test_cmd": "python scripts/test-compact.py",
+  "typecheck_cmd": "just typecheck",
+  "format_cmds": {
+    ".py": "ruff format",
+    ".rs": "rustfmt",
+    ".go": "gofmt -w",
+    ".ts": "biome check --write"
+  }
+}

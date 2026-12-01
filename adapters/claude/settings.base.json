@@ -1,0 +1,44 @@
+{
+  "promptCacheTtl": "1h",
+  "subagentPromptCacheTtl": "5m",
+  "autoCompactWindow": 180000,
+  "cleanupPeriodDays": 3650,
+  "ultracode": false,
+  "effortLevel": "medium",
+  "maxEffortLevel": "high",
+  "includeGitInstructions": false,
+  "model": "sonnet",
+  "outputStyle": "terse-engineer",
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku",
+    "CLAUDE_CODE_GLOB_NO_IGNORE": "false",
+    "CLAUDE_CODE_DISABLE_FILE_MENTIONS": "1",
+    "ENABLE_TOOL_SEARCH": "auto:5",
+    "MAX_MCP_OUTPUT_TOKENS": "25000",
+    "CCUSAGE_TELEMETRY_DISABLED": "1",
+    "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1"
+  },
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(**/secrets/**)",
+      "Read(**/*.pem)",
+      "Read(~/.ssh/**)",
+      "Read(~/.config/claude-api/**)",
+      "Read(~/.claude/.credentials.json)",
+      "Edit(**/.git/**)"
+    ]
+  },
+  "extraKnownMarketplaces": {
+    "keystone-sdlc": {
+      "source": {
+        "source": "directory",
+        "path": "{{REPO_ROOT}}"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "core-guardrails@keystone-sdlc": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "gamedev",
+  "variant": "A",
+  "lsp_plugins": [
+    "csharp",
+    "clangd"
+  ],
+  "cli": [
+    "rg",
+    "fd",
+    "jq",
+    "gh",
+    "dotnet"
+  ],
+  "test_cmd": "python scripts/test-compact.py --fast",
+  "typecheck_cmd": "dotnet build --no-restore -v q",
+  "format_cmds": {
+    ".cs": "dotnet format --include",
+    ".gd": "gdformat",
+    ".cpp": "clang-format -i",
+    ".h": "clang-format -i"
+  }
+}

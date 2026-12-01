@@ -1,0 +1,21 @@
+{
+  "name": "ai-agent-pipeline",
+  "variant": "B",
+  "lsp_plugins": [
+    "pyright",
+    "typescript"
+  ],
+  "cli": [
+    "rg",
+    "fd",
+    "jq",
+    "gh",
+    "uv"
+  ],
+  "test_cmd": "python scripts/test-compact.py --fast",
+  "typecheck_cmd": "uv run mypy src",
+  "format_cmds": {
+    ".py": "ruff format",
+    ".ts": "biome check --write"
+  }
+}

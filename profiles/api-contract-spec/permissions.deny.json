@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/node_modules/**)",
+      "Read(**/coverage/**)",
+      "Read(**/vendor/**)",
+      "Read(**/target/**)",
+      "Read(**/bin/**)",
+      "Read(**/obj/**)"
+    ]
+  }
+}

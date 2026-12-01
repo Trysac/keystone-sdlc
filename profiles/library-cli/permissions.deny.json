@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/target/**)",
+      "Read(**/dist/**)",
+      "Read(**/build/**)",
+      "Read(**/.venv/**)"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+# tokf filter: dotnet build/test and Unity batchmode. Install: copy to .tokf/filters/dotnet/
+# (project) or ~/.config/tokf/filters/dotnet/ (user). A/B first: AB-TEST-RUNBOOK.md.
+# Schema: tokf README (mpecan/tokf, main). Verify locally with `tokf verify` before use.
+description = "dotnet/Unity: drop restore/progress noise, keep warnings-as-errors, errors, summary"
+command = ["dotnet build *", "dotnet test *", "dotnet restore *", "Unity -batchmode *", "unity-editor *"]
+strip_ansi = true
+trim_lines = true
+collapse_empty_lines = true
+dedup = true
+skip = [
+  '^\s*Determining projects to restore',
+  '^\s*(Restored|All projects are up-to-date)',
+  '^\s*\S+ -> .+\.dll$',
+  '^\s*Passed\s+\S+',
+  '^\[Licensing::',
+  '^Refreshing native plugins',
+  '^\s*(Loading|Unloading) \d+ ',
+]
+
+[on_success]
+tail = 6
+
+[on_failure]
+tail = 80

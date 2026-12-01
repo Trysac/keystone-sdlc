@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/.venv/**)",
+      "Read(**/runs/**)",
+      "Read(**/ledger/**)",
+      "Read(**/cassettes/**)",
+      "Read(**/datasets/**)",
+      "Read(**/node_modules/**)"
+    ]
+  }
+}

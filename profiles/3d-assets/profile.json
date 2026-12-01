@@ -1,0 +1,22 @@
+{
+  "name": "3d-assets",
+  "variant": "A",
+  "lsp_plugins": [
+    "pyright",
+    "typescript"
+  ],
+  "cli": [
+    "rg",
+    "fd",
+    "jq",
+    "gh",
+    "uv",
+    "pnpm"
+  ],
+  "test_cmd": "python scripts/test-compact.py --fast",
+  "typecheck_cmd": "just typecheck",
+  "format_cmds": {
+    ".py": "ruff format",
+    ".ts": "biome check --write"
+  }
+}

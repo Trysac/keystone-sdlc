@@ -1,0 +1,11 @@
+# Profile: frontend-ui (variant A)
+- Default A: 20–40 line brief + screen×state matrix in Plan Mode; verify with `playwright-cli`.
+- B (SPEC ≤120, TDD lock) for design-system and data-layer code.
+- Matrix per screen: default, loading, empty, error, success, offline.
+- Browser: `playwright-cli` only, never Playwright MCP.
+- LSP typescript; typecheck `pnpm exec tsc --noEmit`. Lockfiles → `pnpm install`, never by hand.
+- `node_modules/` `.next/` `dist/` `build/` `coverage/` `.turbo/` denied.
+- Components: one responsibility, typed props, design tokens not magic values.
+- A11y: roles, labels, keyboard path, focus order; verify in snapshot.
+- Screenshot → file, view once; no screenshot loops.
+- Rules: `.claude/rules/components.md` `screen-state-matrix.md` `playwright-cli.md`.

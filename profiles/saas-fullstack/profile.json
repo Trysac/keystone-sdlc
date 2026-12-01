@@ -1,0 +1,22 @@
+{
+  "name": "saas-fullstack",
+  "variant": "B",
+  "lsp_plugins": [
+    "typescript"
+  ],
+  "cli": [
+    "rg",
+    "fd",
+    "jq",
+    "gh",
+    "pnpm",
+    "playwright-cli"
+  ],
+  "test_cmd": "python scripts/test-compact.py --fast",
+  "typecheck_cmd": "pnpm exec tsc -b",
+  "format_cmds": {
+    ".ts": "biome check --write",
+    ".tsx": "biome check --write",
+    ".json": "biome check --write"
+  }
+}

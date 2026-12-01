@@ -1,0 +1,21 @@
+# tokf filter: docker build / compose / pull. Install: copy to .tokf/filters/docker/ (project)
+# or ~/.config/tokf/filters/docker/ (user). A/B first: AB-TEST-RUNBOOK.md.
+# Schema: tokf README (mpecan/tokf, main). Verify locally with `tokf verify` before use.
+description = "docker: drop layer/progress noise, keep errors and final status"
+command = ["docker build *", "docker buildx build *", "docker compose *", "docker pull *"]
+strip_ansi = true
+trim_lines = true
+collapse_empty_lines = true
+dedup = true
+skip = [
+  '^#\d+ \[internal\]',
+  '^#\d+ (sha256|extracting|DONE|CACHED|transferring)',
+  '^[0-9a-f]{12}: (Waiting|Downloading|Verifying|Download complete|Extracting|Pull complete|Already exists)',
+  '^\s*=> ',
+]
+
+[on_success]
+tail = 8
+
+[on_failure]
+tail = 60

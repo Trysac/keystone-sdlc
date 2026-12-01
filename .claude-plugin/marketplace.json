@@ -1,0 +1,17 @@
+{
+  "name": "keystone-sdlc",
+  "owner": {
+    "name": "Keystone SDLC maintainers"
+  },
+  "metadata": {
+    "description": "Token-efficient, test-first SDLC for Claude Code and other coding agents.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "core-guardrails",
+      "source": "./plugins/core-guardrails",
+      "description": "Deterministic Python hooks, Haiku/Opus subagents and noise filters for quota-efficient sessions."
+    }
+  ]
+}

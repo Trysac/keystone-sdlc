@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/dist/**)",
+      "Read(**/build/**)",
+      "Read(**/models/**)",
+      "Read(**/.venv/**)",
+      "Read(**/*.onnx)",
+      "Read(**/*.bin)"
+    ]
+  }
+}

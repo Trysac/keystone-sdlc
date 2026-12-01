@@ -1,0 +1,21 @@
+{
+  "name": "infra-ops",
+  "variant": "B",
+  "lsp_plugins": [
+    "terraform",
+    "typescript"
+  ],
+  "cli": [
+    "rg",
+    "fd",
+    "jq",
+    "gh",
+    "tofu"
+  ],
+  "test_cmd": "python scripts/test-compact.py --fast",
+  "typecheck_cmd": "tofu validate",
+  "format_cmds": {
+    ".tf": "tofu fmt",
+    ".ts": "biome check --write"
+  }
+}

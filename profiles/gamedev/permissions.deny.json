@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/Library/**)",
+      "Read(**/Temp/**)",
+      "Read(**/Logs/**)",
+      "Read(**/obj/**)",
+      "Read(**/DerivedDataCache/**)",
+      "Read(**/Intermediate/**)",
+      "Read(**/Saved/**)",
+      "Read(**/.godot/imported/**)",
+      "Read(**/*.asset)",
+      "Read(**/*.unity)",
+      "Read(**/*.uasset)"
+    ]
+  }
+}

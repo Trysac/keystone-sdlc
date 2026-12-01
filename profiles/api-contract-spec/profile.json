@@ -1,0 +1,26 @@
+{
+  "name": "api-contract-spec",
+  "variant": "B",
+  "lsp_plugins": [
+    "typescript",
+    "pyright",
+    "gopls",
+    "jdtls",
+    "csharp"
+  ],
+  "cli": [
+    "rg",
+    "fd",
+    "jq",
+    "gh",
+    "pnpm",
+    "hurl"
+  ],
+  "test_cmd": "python scripts/test-compact.py --fast",
+  "typecheck_cmd": "just typecheck",
+  "format_cmds": {
+    ".ts": "biome check --write",
+    ".py": "ruff format",
+    ".go": "gofmt -w"
+  }
+}
