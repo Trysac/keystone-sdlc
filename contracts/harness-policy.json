@@ -1,6 +1,7 @@
 {
   "schema": "harness-policy.v1",
   "fix_round_cap": 4,
+  "fix_round_cap_by_lang": {"kotlin": 6},
   "test_lock_globs": [
     "tests/**",
     "test/**",

@@ -30,7 +30,7 @@
     {"id": "gate-slopsquat", "type": "contains", "path": "contracts/severity-gate.json",
      "all": ["\"SEC-SLOPSQUAT\"", "\"severity\": \"HIGH\"", "\"blocks_publish\": true"]},
     {"id": "policy-round-cap", "type": "json_values", "path": "contracts/harness-policy.json",
-     "values": {"fix_round_cap": 4}},
+     "values": {"fix_round_cap": 4, "fix_round_cap_by_lang/kotlin": 6}},
     {"id": "ledger-event-codes", "type": "contains", "path": "contracts/run-ledger.v2.schema.json",
      "all": ["harness_events", "CONTRACT_FROZEN", "SPEC_UNCOVERED_RULE", "TEST_LOCK_VIOLATION",
              "INFRA_QUARANTINE", "NO_PROGRESS", "ROUND_CAP", "SEC_SLOPSQUAT", "\"maxLength\": 2000"]},

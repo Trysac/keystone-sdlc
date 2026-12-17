@@ -14,8 +14,15 @@
     "claude-haiku-5-5": {"input": 0.10, "output": 0.50, "cache_write_5m": 0.125, "cache_write_1h": 0.20, "cache_read": 0.01,
                          "above_100k_input_tokens": {"input": 0.50, "output": 2.50}}
   },
+  "legacy_prefixes": {
+    "claude-opus-5": {"input": 5.0, "output": 25.0, "cache_write_5m": 6.25, "cache_write_1h": 10.0, "cache_read": 0.50},
+    "claude-opus-4": {"input": 5.0, "output": 25.0, "cache_write_5m": 6.25, "cache_write_1h": 10.0, "cache_read": 0.50},
+    "claude-sonnet-4": {"input": 3.0, "output": 15.0, "cache_write_5m": 3.75, "cache_write_1h": 6.0, "cache_read": 0.30},
+    "claude-haiku-4": {"input": 1.0, "output": 5.0, "cache_write_5m": 1.25, "cache_write_1h": 2.0, "cache_read": 0.10}
+  },
   "notes": [
     "Recheck source when verified_on is older than stale_after_days; the factory must refuse to price with a stale table.",
-    "Fable batch pricing is not verified; do not apply batch_discount to it until confirmed."
+    "Fable batch pricing is not verified; do not apply batch_discount to it until confirmed.",
+    "legacy_prefixes price historical transcripts by model-id prefix (longest match wins); cost tools read rates from this file, so update them here only."
   ]
 }

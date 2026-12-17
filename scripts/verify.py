@@ -2,8 +2,9 @@
 """Cross-platform validation gate for keystone-sdlc (SPEC-V1 §18).
 
 Runs: py_compile, bash -n, PowerShell parser, JSON parse, YAML parse,
-audit-budgets, evals, unittest, plugin validate, lockfile verify.
-Missing optional tools are reported as SKIP, never as PASS.
+audit-budgets, evals, unittest, plugin validate, lockfile verify,
+pricing freshness. Missing optional tools are reported as SKIP, never as PASS.
+A stale pricing table is a WARN: reported, but it does not fail the gate.
 """
 from __future__ import annotations
 
@@ -12,6 +13,7 @@ import py_compile
 import shutil
 import subprocess
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -157,6 +159,36 @@ def check_plugin() -> None:
     record("plugin validate", "FAIL" if bad else "PASS", "; ".join(bad) or f"{len(targets)} targets")
 
 
+def pricing_status(data: dict, today: date) -> tuple[str, str]:
+    """PASS while verified_on + stale_after_days >= today, WARN after, FAIL if malformed."""
+    try:
+        verified = date.fromisoformat(data["verified_on"])
+        days = int(data["stale_after_days"])
+    except (KeyError, TypeError, ValueError) as exc:
+        return "FAIL", f"pricing.json needs verified_on (YYYY-MM-DD) and stale_after_days: {exc!r}"
+    age = (today - verified).days
+    if today > verified + timedelta(days=days):
+        return "WARN", f"verified_on {verified} is {age} days old (limit {days}); re-check {data.get('source', 'the pricing page')}"
+    return "PASS", f"verified_on {verified}, {age}/{days} days"
+
+
+def check_pricing() -> None:
+    path = ROOT / "contracts" / "pricing.json"
+    if not path.exists():
+        record("pricing freshness", "SKIP", "contracts/pricing.json not found")
+        return
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        record("pricing freshness", "FAIL", f"invalid JSON: {exc}")
+        return
+    record("pricing freshness", *pricing_status(data, date.today()))
+
+
+def exit_code(rows: list[tuple[str, str, str]]) -> int:
+    return 1 if any(s == "FAIL" for _, s, _ in rows) else 0
+
+
 def main() -> int:
     check_python()
     check_bash()
@@ -169,10 +201,11 @@ def main() -> int:
     check_unittest()
     check_plugin()
     check_script("lock verify", "scripts/sync-all.py", "verify", "--no-user")
+    check_pricing()
     width = max(len(n) for n, _, _ in results)
     for name, status, detail in results:
         print(f"{status:4}  {name:<{width}}  {detail}")
-    return 1 if any(s == "FAIL" for _, s, _ in results) else 0
+    return exit_code(results)
 
 
 if __name__ == "__main__":

@@ -2,6 +2,15 @@
 
 All notable changes to Keystone SDLC. Versions follow [Semantic Versioning](https://semver.org/). Each release names the private source version it was curated from.
 
+## [1.0.1] — 2026-12-17
+
+Curated from source version 2.6.3.
+
+### Added
+- `verify.py` checks that `contracts/pricing.json` is fresh: PASS while `verified_on` plus `stale_after_days` has not passed, WARN after (does not fail the gate), FAIL when either field is missing or malformed. Test: `tests/test_pricing_freshness.py`.
+- `contracts/pricing.json`: `legacy_prefixes` block with rates for earlier model generations, matched by model-id prefix.
+- `contracts/harness-policy.json`: `fix_round_cap_by_lang` (`{"kotlin": 6}`) next to the global `fix_round_cap` of 4; eval `policy-round-cap` checks both.
+
 ## [1.0.0] — 2026-12-01
 
 First public release, curated from source version 2.6.1.

@@ -1,6 +1,6 @@
 {
   "edition": "keystone-sdlc",
-  "source_version": "2.6.1",
+  "source_version": "2.6.3",
   "files": [
     ".claude-plugin/marketplace.json",
     ".gitattributes",
@@ -178,6 +178,7 @@
     "tests/test_hooks.py",
     "tests/test_init_project.py",
     "tests/test_merge.py",
+    "tests/test_pricing_freshness.py",
     "tests/test_statusline.py",
     "tests/test_sync.py",
     "tests/test_test_compact.py"

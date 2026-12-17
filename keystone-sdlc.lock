@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "generated_at": "2026-12-01T22:35:32Z",
+  "version": "1.0.1",
+  "generated_at": "2026-12-17T17:50:27Z",
   "files": {
     "adapters/claude/CLAUDE.md": "03cd2c12f3ce43027bfffead81947aad7c7723c930fa2482a60dccad988f05c8",
     "adapters/claude/code-mode.ps1": "08dd08e6cf1807ae3f24c0720d3b410ba23bdb7064c5a64b642ddf4ed1f8aa61",
@@ -16,9 +16,9 @@
     "adapters/codex/README.md": "cfdb469aa934f6993457f2076c724c71d83124250b54bef17627d38ee205cf21",
     "adapters/cursor/README.md": "7025d7c591543540ddb67d523a8dbd63e2ff49c844f6de4200116ab6e3e3976e",
     "adapters/gemini/README.md": "962051639b872cd794389a3a2a6a64486a3d107967b03b7fd89ab710036ec490",
-    "contracts/harness-policy.json": "5153039b2c15e450e043d1676dfa5cc3e1a451612d2ae1b34ae2496fb84e0e7e",
+    "contracts/harness-policy.json": "09dfa7a9a4d4ebe8262ae3265dc1b61793d221e50d1469582823967eccc9382f",
     "contracts/item-spec.v1.schema.json": "5294022f903096cf9e4ab2a24ad7222276ee0b3fed46a053843d489a87810353",
-    "contracts/pricing.json": "34e2cd66b75ef236e7cba1aa32d40c3d4df644e41d049a56a548543e572d7d5e",
+    "contracts/pricing.json": "a85889126f4c9b9cf3e55a29c15fe233869368172ed3a412442d831fe9c3f927",
     "contracts/run-ledger.v2.schema.json": "6a6a33f538f8a5b0a48a45534977cdf0df7d8dfaed6dcd821f548192d98e83c8",
     "contracts/severity-gate.json": "d8d9421b674f3072bcd53cf4d6075178c2772ff8a47c210a57947d4c9902ee40",
     "core/AGENTS.md": "e1d2141ea1afb875496d41f78481b87020eb42a837b6f3ef4104ea71f8e3a342",
