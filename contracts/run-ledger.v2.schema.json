@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "keystone-sdlc/contracts/run-ledger.v2.schema.json",
   "title": "run-ledger.v2",
-  "description": "One factory run. Rows in calls and harness_events are append-only: never edit or delete a written row.",
+  "description": "One factory run. Rows in calls, harness_events and batch_submissions are append-only: never edit or delete a written row. A batch_submissions row is open until a calls row carries its provider_batch_id.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "run_id", "started_at", "pricing_verified_on", "calls", "harness_events"],
@@ -31,6 +31,7 @@
           "cache_write_tokens": {"type": "integer", "minimum": 0},
           "cache_read_tokens": {"type": "integer", "minimum": 0},
           "batch": {"type": "boolean"},
+          "provider_batch_id": {"description": "Set on batch calls; settles the matching batch_submissions row.", "type": "string", "minLength": 1},
           "cost_usd": {"type": "number", "minimum": 0}
         }
       }
@@ -45,9 +46,26 @@
           "item_id": {"type": "string"},
           "at": {"$ref": "#/$defs/ts"},
           "code": {"enum": ["CONTRACT_FROZEN", "SPEC_UNCOVERED_RULE", "TEST_LOCK_VIOLATION",
-                            "INFRA_QUARANTINE", "NO_PROGRESS", "ROUND_CAP", "SEC_SLOPSQUAT"]},
+                            "INFRA_QUARANTINE", "NO_PROGRESS", "ROUND_CAP", "SEC_SLOPSQUAT",
+                            "PAUSED", "HELD_FOR_HAND_FIX"]},
           "round": {"type": ["integer", "null"], "minimum": 0},
           "detail": {"description": "Redacted: no secrets, tokens, user paths or prompt bodies.", "type": "string", "maxLength": 2000}
+        }
+      }
+    },
+    "batch_submissions": {
+      "description": "One row per provider batch submitted. Optional, so existing v2 ledgers stay valid.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item_id", "at", "provider_batch_id", "model", "est_cost_usd"],
+        "properties": {
+          "item_id": {"type": "string"},
+          "at": {"$ref": "#/$defs/ts"},
+          "provider_batch_id": {"type": "string", "minLength": 1},
+          "model": {"type": "string"},
+          "est_cost_usd": {"type": "number", "minimum": 0}
         }
       }
     }

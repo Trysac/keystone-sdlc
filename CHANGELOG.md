@@ -2,6 +2,16 @@
 
 All notable changes to Keystone SDLC. Versions follow [Semantic Versioning](https://semver.org/). Each release names the private source version it was curated from.
 
+## [1.1.0] — 2026-12-17
+
+Curated from source version 2.7.0. All changes are additive: existing `run-ledger.v2` ledgers and `severity-gate.v1` readers stay valid.
+
+### Added
+- `contracts/run-ledger.v2.schema.json`: optional append-only `batch_submissions` (`item_id`, `at`, `provider_batch_id`, `model`, `est_cost_usd`) and optional `calls[].provider_batch_id`. A submission stays open until a `calls` row carries its `provider_batch_id`, so batches that were sent but never ingested become visible.
+- New `harness_events` codes `PAUSED` and `HELD_FOR_HAND_FIX`.
+- `contracts/severity-gate.json`: `staleness` block. Every audit records the commit it read as `audited_sha`; if that is missing or differs from head at gate time, the verdict is stale: its findings do not count, publish stays blocked, and the item is re-audited.
+- Evals `ledger-batch-submissions` and `gate-staleness`; `tests/test_contracts.py` now ships.
+
 ## [1.0.1] — 2026-12-17
 
 Curated from source version 2.6.3.

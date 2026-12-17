@@ -34,6 +34,10 @@
     {"id": "ledger-event-codes", "type": "contains", "path": "contracts/run-ledger.v2.schema.json",
      "all": ["harness_events", "CONTRACT_FROZEN", "SPEC_UNCOVERED_RULE", "TEST_LOCK_VIOLATION",
              "INFRA_QUARANTINE", "NO_PROGRESS", "ROUND_CAP", "SEC_SLOPSQUAT", "\"maxLength\": 2000"]},
+    {"id": "ledger-batch-submissions", "type": "contains", "path": "contracts/run-ledger.v2.schema.json",
+     "all": ["\"batch_submissions\"", "\"provider_batch_id\"", "\"est_cost_usd\"", "PAUSED", "HELD_FOR_HAND_FIX"]},
+    {"id": "gate-staleness", "type": "json_values", "path": "contracts/severity-gate.json",
+     "values": {"staleness/require_audited_sha": true, "staleness/on_stale": "reaudit", "staleness/stale_blocks_publish": true}},
     {"id": "spec-rules", "type": "contains", "path": "contracts/item-spec.v1.schema.json",
      "all": ["\"rules\"", "^R-[1-9][0-9]*$", "# covers: R-n"]}
   ]

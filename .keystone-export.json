@@ -1,6 +1,6 @@
 {
   "edition": "keystone-sdlc",
-  "source_version": "2.6.3",
+  "source_version": "2.7.0",
   "files": [
     ".claude-plugin/marketplace.json",
     ".gitattributes",
@@ -41,6 +41,8 @@
     "core/refs/windows-wsl.md",
     "docs/GUARDRAILS.md",
     "docs/PHASES.md",
+    "docs/case-study.md",
+    "docs/fuentes.md",
     "evals/README.md",
     "evals/cases/adapters.json",
     "evals/cases/core.json",
@@ -173,6 +175,7 @@
     "templates/init.sh",
     "tests/__init__.py",
     "tests/test_budgets.py",
+    "tests/test_contracts.py",
     "tests/test_eval_prune.py",
     "tests/test_evals.py",
     "tests/test_hooks.py",

@@ -2,6 +2,14 @@
   "schema": "severity-gate.v1",
   "levels": ["CRIT", "HIGH", "MED", "LOW", "INFO"],
   "block_publish": ["CRIT", "HIGH"],
+  "staleness": {
+    "require_audited_sha": true,
+    "on_missing_sha": "stale",
+    "on_sha_mismatch": "stale",
+    "on_stale": "reaudit",
+    "stale_findings_count": false,
+    "stale_blocks_publish": true
+  },
   "findings": {
     "SEC-SLOPSQUAT": {
       "severity": "HIGH",
@@ -11,5 +19,5 @@
       "cwe": null
     }
   },
-  "notes": ["CWE mapping deferred to M02."]
+  "notes": ["CWE mapping deferred to M02.", "An audit records the commit sha it read as audited_sha. If it is missing or differs from the head at gate time, the verdict is stale: its findings are not counted, publish stays blocked, and the item is re-audited."]
 }

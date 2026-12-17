@@ -9,9 +9,10 @@ Load this ref only when working on the factory or its contracts.
 
 ## Contracts (`contracts/`, installed to `.claude/contracts/`)
 - `item-spec.v1.schema.json`: one work item; acceptance, optional `rules`, test lock.
-- `run-ledger.v2.schema.json`: per-run `calls` and `harness_events`, both append-only.
+- `run-ledger.v2.schema.json`: per-run `calls`, `harness_events` and optional
+  `batch_submissions`, all append-only.
 - `pricing.json`: USD per MTok with `source` and `verified_on`.
-- `severity-gate.json`: CRIT/HIGH block publish.
+- `severity-gate.json`: CRIT/HIGH block publish; findings must match the audited sha.
 - `harness-policy.json`: fix-round cap (4) and shared test-lock globs.
 
 ## Item flow
@@ -24,6 +25,10 @@ Load this ref only when working on the factory or its contracts.
    and stops the item for the owner.
 5. A flaky runner or tool outage emits `INFRA_QUARANTINE`; the round does not count.
 6. Review → severity gate. Any CRIT/HIGH finding blocks publish.
+   An audit without `audited_sha`, or one that differs from head, is stale:
+   findings don't count, publish stays blocked, re-audit.
+7. A pause stops before the next paid call and emits `PAUSED`. An item held for a
+   hand fix emits `HELD_FOR_HAND_FIX`.
 
 ## Supply chain
 - `SEC-SLOPSQUAT` (HIGH): a new dependency one edit away from a popular package,
@@ -33,6 +38,11 @@ Load this ref only when working on the factory or its contracts.
 ## Harness events
 - Row: `{item_id, at, code, round, detail}`; `round` is an int or null.
 - `detail` is redacted and ≤2,000 chars: no secrets, tokens, user paths or prompt bodies.
+
+## Batches
+- Submitting a provider batch appends a `batch_submissions` row with `est_cost_usd`.
+- The `calls` row that ingests it carries the same `provider_batch_id`.
+- The factory flags submissions still open after 24 h.
 
 ## Pricing
 - Price calls only from `pricing.json`. Refuse when `verified_on` is older
