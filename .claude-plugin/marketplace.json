@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Token-efficient, test-first SDLC for Claude Code and other coding agents.",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {

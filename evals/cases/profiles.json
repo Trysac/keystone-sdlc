@@ -48,6 +48,6 @@
      "values": {"schema_version": 1, "rules": "__exists__", "features": "__exists__"}},
     {"id": "bridge-plugin", "type": "json_values", "path": "plugins/personal-skills-bridge/.claude-plugin/plugin.json",
      "skip_unless": "plugins/personal-skills-bridge",
-     "values": {"name": "personal-skills-bridge", "version": "2.7.0"}}
+     "values": {"name": "personal-skills-bridge", "version": "2.8.0"}}
   ]
 }

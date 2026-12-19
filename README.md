@@ -26,11 +26,15 @@ python scripts/init-project.py --project ../my-app --profile library-cli
 | `core/AGENTS.md`, `core/refs/` | Agent rules (≤100 lines) and on-demand references |
 | `plugins/core-guardrails/` | Hooks (TDD lock, spawn budget, secret and noise guards) and subagents |
 | `profiles/` | Per-stack rule add-ons and permission deny lists |
-| `adapters/` | Shims for Claude Code, Codex, Cursor and Gemini |
+| `adapters/` | Claude Code shim; Codex, Cursor and Gemini adapters (`init-project.py --agents`) |
 | `templates/` | Spec, plan, ADR, handoff, state, close checklist, process log |
 | `contracts/` | JSON contracts for multi-session workflows |
-| `scripts/` | Init, settings merge, budget audit, compact test runner, verify gate |
+| `scripts/` | Init, settings merge, budget audit, compact test runner, verify gate, A/B report, cost per change |
 | `evals/` | Static checks that keep the rules within budget |
+
+## Evidence
+
+Keystone measures itself. `just eval-plugins` runs the plugin evals with and without the plugin and prints the score and cost delta per case; `just cost-per-change` shows what each merged branch cost in agent tokens. Current results and their limits: [docs/EVIDENCE.md](docs/EVIDENCE.md).
 
 ## Verify
 
@@ -42,6 +46,6 @@ Python standard library only; CI runs Python 3.12 on Ubuntu and Windows. `pyyaml
 
 ## Status and license
 
-- Version 1.0.0. See [CHANGELOG.md](CHANGELOG.md).
+- Version 1.2.0. See [CHANGELOG.md](CHANGELOG.md).
 - License: [Apache License 2.0](LICENSE).
 - Contributions: issues only. See [CONTRIBUTING.md](CONTRIBUTING.md).

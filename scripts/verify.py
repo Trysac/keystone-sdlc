@@ -198,6 +198,7 @@ def main() -> int:
     check_compose()
     check_script("audit-budgets", "scripts/audit-budgets.py")
     check_script("evals", "evals/run_evals.py")
+    check_script("adapters", "scripts/gen-adapters.py", "--check")
     check_unittest()
     check_plugin()
     check_script("lock verify", "scripts/sync-all.py", "verify", "--no-user")

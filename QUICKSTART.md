@@ -20,6 +20,8 @@ Pick your agent. Every path starts the same way: get the rules into the project 
 
    This copies `AGENTS.md`, the `CLAUDE.md` shim, profile rules and permission deny lists. Real copies, never symlinks. It records what it wrote in a local lockfile so later runs can detect drift.
 
+   Using Codex, Cursor or Gemini CLI too? Add `--agents claude,codex,cursor,gemini` (any subset). See `adapters/<agent>/README.md` for what each one gets.
+
 3. Merge the base settings into your user settings. Precedence is your settings < base < OS overlay, so preview the diff first:
 
    ```bash

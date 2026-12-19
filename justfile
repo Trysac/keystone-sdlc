@@ -19,6 +19,14 @@ budgets:
 budgets-delta:
     {{py}} scripts/audit-budgets.py --delta
 
+# Forensic usage audit of local Claude Code transcripts
+audit hours="48":
+    {{py}} scripts/audit_48h.py --hours {{hours}}
+
+# Claude Code spend per git branch (merged / open / gone) for this repo
+cost-per-change days="30":
+    {{py}} scripts/audit-changes.py --repo . --days {{days}}
+
 evals:
     {{py}} evals/run_evals.py
 
@@ -26,9 +34,12 @@ evals:
 init target profile:
     {{py}} scripts/init-project.py --project {{target}} --profile {{profile}}
 
-# Plugin eval A/B (needs a shell sandbox: Linux/macOS/WSL for Bash cases)
-eval-plugins plugin="plugins/core-guardrails":
-    claude plugin eval {{plugin}} --ablation with-without --no-publish --allow-tools Bash
+# Plugin eval A/B -> markdown evidence (docs/EVIDENCE.md). Bash cases need a shell
+# sandbox (Linux/macOS/WSL); on Windows they are reported as "not measured".
+eval-plugins plugin="plugins/core-guardrails" out=".claude/tmp/ab":
+    mkdir -p {{out}}
+    claude plugin eval {{plugin}} --ablation with-without --scaffold --trust-plugin --no-publish --allow-tools Bash --max-cost-usd 5 --threshold 0 --json {{out}}/result.json --report {{out}}/report.html
+    {{py}} scripts/ab-report.py {{out}}/result.json
 
 # Archive evals costing >+10% without verified quality gain (add apply="--apply")
 eval-prune apply="":

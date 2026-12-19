@@ -1,6 +1,11 @@
-# Codex adapter (stub)
-- Codex reads `AGENTS.md` natively from the project root.
-- Copy `core/AGENTS.md` to `<project>/AGENTS.md` (real copy, no symlink; `scripts/sync-all.py`).
-- Add the profile file: append `profiles/<name>/AGENTS.profile.md` content or keep it alongside.
-- Refs (`core/refs/*.md`) stay plain paths; Codex reads them on demand.
-- No shim needed. Not implemented in v1.
+# Codex adapter
+
+Install: `python scripts/init-project.py <repo> --profile <name> --agents codex`
+(combine with others, e.g. `--agents claude,codex`).
+
+- Installs `AGENTS.md` (from `core/AGENTS.md`) at the project root. Codex reads it natively.
+- Nothing else is installed: Codex has no per-project rule files, so the profile rules
+  (`profiles/<name>/rules/*.md`) are not loaded. Refs (`core/refs/*.md`) stay plain paths
+  that Codex reads on demand.
+- Not available on Codex: hooks (guards, test redirect, spawn budget), subagents, statusline.
+  Those are Claude Code features; Keystone does not emulate them.

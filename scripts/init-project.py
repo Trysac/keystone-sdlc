@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Initialize a project with the keystone profile (copy-only, no symlinks).
 
-Installs the CLAUDE.md shim, AGENTS.md, .claude/rules/, the deny list in
+Installs AGENTS.md plus, per --agents: the CLAUDE.md shim and .claude/rules/
+(claude), .cursor/rules/*.mdc (cursor), .gemini/settings.json context files
+(gemini); codex reads AGENTS.md natively. Also the deny list in
 .claude/settings.json, autoMemoryDirectory in .claude/settings.local.json,
 .gitignore entries, templates and (with --contracts) the factory contracts
 in .claude/contracts/; then registers the project in the lockfile.
@@ -47,7 +49,20 @@ def load_deny(profile_dir: Path) -> list:
     raise lib.KeystoneError(f"unrecognized deny format: {p}")
 
 
-def plan_files(repo: Path, profile: str, contracts: bool = False) -> list[tuple[str, str]]:
+AGENTS = ("claude", "codex", "cursor", "gemini")
+GEMINI_CONTEXT = ["AGENTS.md", ".gemini/keystone-profile.md"]
+
+
+def parse_agents(value: str) -> tuple[str, ...]:
+    names = tuple(dict.fromkeys(a.strip() for a in value.split(",") if a.strip()))
+    bad = [a for a in names if a not in AGENTS]
+    if bad or not names:
+        raise lib.KeystoneError(f"unknown agent(s): {','.join(bad) or value!r}; choose from {','.join(AGENTS)}")
+    return names
+
+
+def plan_files(repo: Path, profile: str, contracts: bool = False,
+               agents: tuple[str, ...] = ("claude",)) -> list[tuple[str, str]]:
     """(dest_rel, src_rel) pairs for copied files."""
     pairs = []
 
@@ -55,13 +70,20 @@ def plan_files(repo: Path, profile: str, contracts: bool = False) -> list[tuple[
         if (repo / src).is_file():
             pairs.append((dest, src))
 
-    add("CLAUDE.md", "adapters/claude/CLAUDE.md")
-    add("AGENTS.md", "core/AGENTS.md")
     pdir = f"profiles/{profile}"
-    add(".claude/rules/00-profile.md", f"{pdir}/AGENTS.profile.md")
-    rules = repo / pdir / "rules"
-    for f in sorted(rules.glob("*.md")) if rules.is_dir() else []:
-        add(f".claude/rules/{f.name}", f"{pdir}/rules/{f.name}")
+    add("AGENTS.md", "core/AGENTS.md")
+    if "claude" in agents:
+        add("CLAUDE.md", "adapters/claude/CLAUDE.md")
+        add(".claude/rules/00-profile.md", f"{pdir}/AGENTS.profile.md")
+        rules = repo / pdir / "rules"
+        for f in sorted(rules.glob("*.md")) if rules.is_dir() else []:
+            add(f".claude/rules/{f.name}", f"{pdir}/rules/{f.name}")
+    if "cursor" in agents:
+        crules = repo / "adapters/cursor/rules" / profile
+        for f in sorted(crules.glob("*.mdc")) if crules.is_dir() else []:
+            add(f".cursor/rules/{f.name}", f"adapters/cursor/rules/{profile}/{f.name}")
+    if "gemini" in agents:
+        add(".gemini/keystone-profile.md", f"{pdir}/AGENTS.profile.md")
     templates = repo / "templates"
     for f in sorted(templates.glob("*")) if templates.is_dir() else []:
         if f.is_file():
@@ -74,7 +96,7 @@ def plan_files(repo: Path, profile: str, contracts: bool = False) -> list[tuple[
 
 def run(project: Path, profile: str, repo: Path, lock_path: Path,
         vault: Path | None = None, dry_run: bool = False, out=None,
-        contracts: bool = False) -> int:
+        contracts: bool = False, agents: tuple[str, ...] = ("claude",)) -> int:
     out = out or sys.stdout
     ms = lib.load_script("merge-settings.py")
     project = project.resolve()
@@ -86,10 +108,10 @@ def run(project: Path, profile: str, repo: Path, lock_path: Path,
     lock = lib.read_lock(lock_path, repo)
     key = str(project)
     record = lock["targets"].get(key, {"kind": "project", "profile": profile, "files": {}})
-    record.update(kind="project", profile=profile)
+    record.update(kind="project", profile=profile, agents=list(agents))
     say = lambda msg: print(msg, file=out)  # noqa: E731
 
-    for dest_rel, src_rel in plan_files(repo, profile, contracts):
+    for dest_rel, src_rel in plan_files(repo, profile, contracts, agents):
         dest = lib.safe_dest(project, dest_rel)
         src = repo / src_rel
         sha = lib.sha256_file(src)
@@ -110,6 +132,15 @@ def run(project: Path, profile: str, repo: Path, lock_path: Path,
     if deny:
         settings = lib.safe_dest(project, ".claude/settings.json")
         ms.merge_file(settings, {"permissions": {"deny": deny}}, [], dry_run, out)
+
+    # gemini context files -> .gemini/settings.json
+    if "gemini" in agents:
+        gset = lib.safe_dest(project, ".gemini/settings.json")
+        names = list(GEMINI_CONTEXT)
+        current = ms.load_json(gset, required=False).get("context", {}).get("fileName")
+        if isinstance(current, str):  # Gemini allows a single string; keep it first
+            names = [current] + [n for n in names if n != current]
+        ms.merge_file(gset, {"context": {"fileName": names}}, [], dry_run, out)
 
     # vault -> .claude/settings.local.json
     if vault is not None:
@@ -148,11 +179,14 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--contracts", action="store_true",
                     help="also install contracts/*.json into .claude/contracts/ (factory repos)")
+    ap.add_argument("--agents", default="claude",
+                    help="comma list of agents to install for: claude,codex,cursor,gemini (default claude)")
     args = ap.parse_args(argv)
     repo = args.repo.resolve()
     try:
         return run(args.project, args.profile, repo, args.lock or repo / lib.LOCK_NAME,
-                   args.vault, args.dry_run, contracts=args.contracts)
+                   args.vault, args.dry_run, contracts=args.contracts,
+                   agents=parse_agents(args.agents))
     except lib.KeystoneError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
